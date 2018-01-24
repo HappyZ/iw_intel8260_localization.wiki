@@ -1,0 +1,78 @@
+# 0x0. Heads up!
+Quoted from [1]:
+> While we advertise support for Wi-Fi Location* and Wi-Fi Aware* on 8260, we can't commmit on accurate results for those features. NAN isn't considered stable yet and may or may not work depending on the firmware version. FTM can work on 8260 only and requires special calibrations so that an off the shelf 8260 won't be able to provide accurate measurements.
+
+To proceed, keep system updated with `sudo apt-install upgrade`. And this doc assumes `Ubuntu 16.04 LTS` with Intel 8260 chip.
+
+# 0x1. iwlwifi Installation
+First need to switch to [release/LinuxCore30](https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git/log/?h=release/LinuxCore30).
+### Prepare
+Reboot, enter BIOS settings, and disable `Secure Boot`. Notice that this will reduce security of your system.
+```
+### Download firmware for Intel 8260 chip
+$ cd /lib/firmware
+$ sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode
+### disable Ubuntu 16.04 kernel 4.4+ security check, this will reduce security of your system
+$ sudo apt install mokutil
+$ sudo mokutil --disable-validation
+$ reboot
+```
+
+### Install
+```
+$ git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30
+$ cd backport-iwlwifi
+$ make defconfig-iwlwifi-public
+$ sed -i 's/CPTCFG_IWLMVM_VENDOR_CMDS=y/# CPTCFG_IWLMVM_VENDOR_CMDS is not set/' .config
+$ make -j4
+$ sudo make install
+```
+If error popped up saying `fopen:No such file or directory: bss_file.c:175` and `sign-file: certs/signing_key.pem: No such file or directory` (for linux kernel 4.4+), it should be fine.. 
+..when you reboot after installation and see:
+```
+$ cat /var/log/syslog | grep iwlwifi
+...
+... iwlwifi-stack-public:release/LinuxCore30:...
+...
+```
+
+# 0x2. HostAPd Installation
+Note: do not install via `sudo apt install hostapd` unless the binary is of version 2.6+.
+### Prepare
+```
+$ sudo apt install libssl-dev libnl-3-dev libnl-genl-3-dev
+```
+### Compile & install HostAPd
+```
+$ wget https://w1.fi/releases/hostapd-2.6.tar.gz
+$ tar xzf hostapd-2.6.tar.gz
+$ cd hostapd-2.6/hostapd/
+$ cp defconfig .config
+$ sed -i 's/#CONFIG_LIBNL32=y/CONFIG_LIBNL32=y/' .config
+$ make
+$ sudo make install
+```
+If you have installed other version of hostapd before, make sure you are using hostapd v2.6.
+
+# 0x3. iw Re-Compilation
+### Prepare
+```
+$ sudo apt install libnl-3-dev libnl-genl-3-dev
+```
+### Compile & Install
+```
+$ git clone https://github.com/HappyZ/iw.git
+$ cd iw
+$ make
+$ sudo make install
+```
+To validate, run `which iw` to see where is current path for `iw` and run `iw --version` to see if it is `iw version 4.14`.
+Further, you can check to see if `iw --help | grep FTM` gives you something like `Send an FTM request...`. If so, installation is successful.
+
+
+# Reference
+[1] https://wireless.wiki.kernel.org/en/users/drivers/iwlwifi
+
+[2] https://wireless.wiki.kernel.org/en/users/drivers/iwlwifi/core_release
+
+[3] https://bugzilla.kernel.org/show_bug.cgi?id=197187
