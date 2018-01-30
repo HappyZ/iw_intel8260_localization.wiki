@@ -78,8 +78,8 @@ $ sudo apt install libnl-3-dev libnl-genl-3-dev
 ```
 ### Compile & Install
 ```
-$ git clone https://github.com/HappyZ/iw.git
-$ cd iw
+$ git clone https://github.com/HappyZ/iw_intel8260_localization.git -b master
+$ cd iw_intel8260_localization
 $ make
 $ sudo make install
 ```
