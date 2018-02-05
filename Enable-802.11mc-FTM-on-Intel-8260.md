@@ -4,7 +4,7 @@ Quoted from [1]:
 
 Also note, even though 802.11mc supports bi-directional requests, i.e. AP(s) can send FTM request to client(s) and vice versa, this solution only allows client(s) to send requests to AP(s).
 
-To proceed, keep system updated with `sudo apt-install upgrade`. And this doc assumes `Ubuntu 16.04 LTS` with Intel 8260 chip.
+To proceed, keep system updated with `sudo apt-install upgrade`. And this doc assumes `Ubuntu 16.04 LTS` with `Intel 8260 chip` on `Dell XPS 13`.
 
 # 0x1. iwlwifi Installation
 First need to switch to [release/LinuxCore30](https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git/log/?h=release/LinuxCore30).
