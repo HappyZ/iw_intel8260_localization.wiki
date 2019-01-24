@@ -19,8 +19,9 @@ $ sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmwa
 ### disable Ubuntu 16.04 kernel 4.4+ security check, this will reduce security of your system
 $ sudo apt install mokutil
 $ sudo mokutil --disable-validation
-$ reboot
 ```
+
+NOTE: make sure your kernel is using 4.13 not 4.15 (if updated, use advanced config on boot and boot via old kernel). Also, make sure you have `iwlwifi-8000C-31.ucode` in `/lib/firmware` after above command, and remove all `iwlwifi-8000C-*.ucode` where `* > 31`.
 
 ### Install
 ```
