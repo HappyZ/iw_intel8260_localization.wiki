@@ -8,6 +8,8 @@ To proceed, keep system updated with `sudo apt-install upgrade`. And this doc as
 
 The friend of mine Mohamed Ibrahim has published their official installation page for enabling FTM: [WiFi FTM Linux Tool](http://www.winlab.rutgers.edu/~gruteser/projects/ftm/index.htm). And they have published a verification paper on its accuracy. Please go there and have a look!
 
+Would be appreciated if you have time to read [this paper](https://arxiv.org/pdf/1809.10242.pdf) for potential usage :)
+
 # 0x1. iwlwifi Installation
 First need to switch to [release/LinuxCore30](https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git/log/?h=release/LinuxCore30).
 ### Prepare
